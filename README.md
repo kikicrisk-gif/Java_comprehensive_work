@@ -2,6 +2,8 @@
 
 Java 课程综合设计项目。每本账独立编号，按录入顺序生成收支流水和余额快照。
 
+**答辩前优先阅读 [本轮分工、JUnit 与验收清单](docs/defense.md)**。本轮为单用户多账本，数据库选用 MySQL 8.4。若旧材料与本轮清单冲突，以本轮清单为准。
+
 **王华鑫第一次接手**　先读下方「开始协作」，再打开 [CSV 任务清单与 Codex 指导书](docs/csv-handoff.md)。[小组分工与联调表](docs/team.md) 记录双方职责和单独答辩的准备要求。
 
 ## 开始协作
@@ -20,7 +22,7 @@ git switch -c feature/csv-export
 3. 用 VS Code 或 Codex 打开仓库根目录，按下节编译并运行一次。直接使用仓库内的 `Entry` 和 `EntryType`，不要从旧任务包复制同名文件。
 4. 将以下内容交给自己的 Codex，先完成第一步并当场解释结果。
 
-> 我是王华鑫。请先阅读 README.md、docs/team.md、docs/csv-handoff.md，检查当前分支、JDK 和实际源码。按第一个未完成步骤指导我，每次只讲一个任务。先说明用途、语法和数据流，让我亲手写，再检查我的实现、实际运行、给出提示并追问一道个人答辩题。等我回答后再进入下一步。不要代写实现、修改队友源码或自动推送。第一步先用一笔早餐支出解释原始金额与带符号金额。
+> 我是王华鑫。请先阅读 docs/defense.md、README.md、docs/team.md、docs/csv-handoff.md，检查当前分支、JDK 和实际源码。按第一个未完成步骤指导我，每次只讲一个任务。先说明用途、语法和数据流，让我亲手写，再检查我的实现、实际运行、给出提示并追问一道个人答辩题。等我回答后再进入下一步。不要代写实现、修改队友源码或自动推送。第一步先用一笔早餐支出解释原始金额与带符号金额。
 
 ## 编译与启动
 
@@ -35,7 +37,7 @@ javac -encoding UTF-8 -d .\out $sources
 if ($LASTEXITCODE -eq 0) { java -cp .\out Main }
 ```
 
-**初始提交的运行表现**　`Main.test_AccountBook()` 建立一个账本并添加四笔样例交易，随后 `ConsoleUI.start()` 打印菜单并退出。菜单循环尚在开发。现有核心类已包含双编号、增删改查、切换账本、逐笔余额与历史快照。CSV 导出、Web 入口、持久化与 Oracle 接入属于后续任务。
+**当前 Java 入口**　`Main.test_AccountBook()` 建立一个账本并添加四笔样例交易，打印早餐与时间样例。当前 `UI.start()` 已注释。现有核心类已包含双编号、增删改查、切换账本、逐笔余额与历史快照。数据库脚本与本机检查见 [MySQL 指引](sql/README.md)。CSV、Web 和 Java 的 JDBC 接入仍需联调。
 
 ## 分工与交付
 
@@ -66,7 +68,7 @@ public static void export(List<Entry> entries, Path file) throws IOException
 
 ```powershell
 git status -sb
-git add -- src/CsvExporter.java test/CsvExporterTest.java
+git add -- src/CsvExporter.java test/CsvExporterTest.java test/AccountBookTest.java
 git diff --cached
 git commit -m "实现 CSV 导出并验证字段转义与金额格式"
 git push -u origin feature/csv-export

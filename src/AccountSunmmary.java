@@ -35,18 +35,18 @@ public class AccountSunmmary {
         System.out.println("=".repeat(66));
         System.out.println("个人交易流水");
         System.out.println("=".repeat(66));
-        System.out.printf("%6s | %6s | %6s | %10s%n",
-                "交易类型", "交易金额", "交易余额", "交易类别");
+        System.out.printf("%6s | %6s | %6s | %s | %s%n",
+                "交易类型", "交易金额", "交易余额", "交易类别", "备注");
         System.out.println("-".repeat(66));
         List<TransactionDetail> list = get_Details();
         for (TransactionDetail i : list) {
             Entry entry = i.get_Entry();
             System.out.printf(
-                    "%10s | %+10.2f | %10.2f | %s%n",
+                    "%10s | %+10.2f | %10.2f | %s | %s%n",
                     entry.get_type(),
                     entry.getSignedAmount(),
                     i.get_balanceAfter(),
-                    entry.get_category());
+                    entry.get_category(), entry.getDisplayNote());
         }
         System.out.println("=".repeat(66));
         System.out.printf("总收入：%,12.2f%n", get_total_income());
