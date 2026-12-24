@@ -52,8 +52,10 @@ public class CsvExporterTest {
     }
 
     private static void testOrder(Path dir) throws IOException {
-        Entry third = new Entry(1, 3, "早餐", EntryType.EXPENSE, new BigDecimal("8.50"));
-        Entry first = new Entry(1, 1, "兼职", EntryType.INCOME, new BigDecimal("120.00"));
+        Entry third = new Entry(1, 3, "早餐",
+                EntryType.EXPENSE, new BigDecimal("8.50"),"学校食堂");
+        Entry first = new Entry(1, 1, "兼职",
+                EntryType.INCOME, new BigDecimal("120.00"),"校内兼职");
         // 模拟调用方筛掉编号 2 后传入的可修改列表。
         List<Entry> selected = new ArrayList<>(List.of(third, first));
         checkCsv(dir, "T02-筛选顺序", selected,
@@ -67,16 +69,16 @@ public class CsvExporterTest {
     }
 
     private static void testAmounts(Path dir) throws IOException {
-        Entry breakfast = new Entry(1, 1, "早餐", EntryType.EXPENSE, new BigDecimal("8.50"));
-        Entry income = new Entry(1, 2, "兼职", EntryType.INCOME, new BigDecimal("120.00"));
+        Entry breakfast = new Entry(1, 1, "早餐", EntryType.EXPENSE, new BigDecimal("8.50"),"学校食堂");
+        Entry income = new Entry(1, 2, "兼职", EntryType.INCOME, new BigDecimal("120.00"),"校内兼职");
         checkCsv(dir, "T03-普通账目", List.of(breakfast, income),
                 "1,1,早餐,EXPENSE,8.50\r\n1,2,兼职,INCOME,120.00\r\n");
         System.out.println("T03 通过：中文和金额 8.50、120.00 正确，支出保留正数");
     }
 
     private static void testQuotes(Path dir) throws IOException {
-        Entry lunch = new Entry(1, 3, "餐饮,\"午餐\"", EntryType.EXPENSE, new BigDecimal("8.50"));
-        Entry income = new Entry(1, 1, "兼职", EntryType.INCOME, new BigDecimal("120.00"));
+        Entry lunch = new Entry(1, 3, "餐饮,\"午餐\"", EntryType.EXPENSE, new BigDecimal("8.50"),"午餐消费");
+        Entry income = new Entry(1, 1, "兼职", EntryType.INCOME, new BigDecimal("120.00"),"兼职收入");
         checkCsv(dir, "T04-特殊字符", List.of(lunch, income),
                 "1,3,\"餐饮,\"\"午餐\"\"\",EXPENSE,8.50\r\n1,1,兼职,INCOME,120.00\r\n");
         System.out.println("T04 通过：英文逗号和双引号正确转义");
@@ -84,9 +86,9 @@ public class CsvExporterTest {
 
     private static void testLineBreaks(Path dir) throws IOException {
         // 类别中的换行属于字段内容，不能按文件行数统计记录。
-        Entry breakfast = new Entry(1, 1, "餐饮\n早餐", EntryType.EXPENSE, new BigDecimal("8.50"));
-        Entry lunch = new Entry(1, 2, "餐饮\r午餐", EntryType.EXPENSE, new BigDecimal("15.80"));
-        Entry dinner = new Entry(1, 3, "餐饮\r\n晚餐", EntryType.EXPENSE, new BigDecimal("21.90"));
+        Entry breakfast = new Entry(1, 1, "餐饮\n早餐", EntryType.EXPENSE, new BigDecimal("8.50"),"早餐消费");
+        Entry lunch = new Entry(1, 2, "餐饮\r午餐", EntryType.EXPENSE, new BigDecimal("15.80"),"午餐消费");
+        Entry dinner = new Entry(1, 3, "餐饮\r\n晚餐", EntryType.EXPENSE, new BigDecimal("21.90"),"晚餐消费");
         checkCsv(dir, "T05-换行", List.of(breakfast, lunch, dinner),
                 "1,1,\"餐饮\n早餐\",EXPENSE,8.50\r\n"
                         + "1,2,\"餐饮\r午餐\",EXPENSE,15.80\r\n"
@@ -95,7 +97,7 @@ public class CsvExporterTest {
     }
 
     private static void testSnapshots(Path dir) throws IOException {
-        Entry breakfast = new Entry(1, 1, "早餐", EntryType.EXPENSE, new BigDecimal("8.50"));
+        Entry breakfast = new Entry(1, 1, "早餐", EntryType.EXPENSE, new BigDecimal("8.50"),"学校食堂");
         List<Entry> current = new ArrayList<>(List.of(breakfast));
         List<Entry> before = List.copyOf(current);
         current.set(0, breakfast.Withamount(new BigDecimal("15.00")));
@@ -107,15 +109,15 @@ public class CsvExporterTest {
     }
 
     private static void testSeparateBooks(Path dir) throws IOException {
-        Entry life = new Entry(1, 1, "早餐", EntryType.EXPENSE, new BigDecimal("8.50"));
-        Entry study = new Entry(2, 1, "教材费", EntryType.EXPENSE, new BigDecimal("59.90"));
+        Entry life = new Entry(1, 1, "早餐", EntryType.EXPENSE, new BigDecimal("8.50"),"生活支出");
+        Entry study = new Entry(2, 1, "教材费", EntryType.EXPENSE, new BigDecimal("59.90"),"购买教材");
         checkCsv(dir, "T07-生活账本", List.of(life), "1,1,早餐,EXPENSE,8.50\r\n");
         checkCsv(dir, "T07-学习账本", List.of(study), "2,1,教材费,EXPENSE,59.90\r\n");
         System.out.println("T07 通过：两本账的账目编号均为 1，文件各含本账本的一条记录");
     }
 
     private static void testWriteFailure(Path dir) throws IOException {
-        Entry breakfast = new Entry(1, 1, "早餐", EntryType.EXPENSE, new BigDecimal("8.50"));
+        Entry breakfast = new Entry(1, 1, "早餐", EntryType.EXPENSE, new BigDecimal("8.50"),"异常测试");
         List<Entry> entries = new ArrayList<>(List.of(breakfast));
         Path file = dir.resolve("T08-重试").resolve("账目.csv");
 
