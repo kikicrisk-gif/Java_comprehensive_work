@@ -37,7 +37,7 @@ public static void export(List<Entry> entries, Path file) throws IOException
 
 由韦凯明的代码选择当前账本并完成查询、筛选与排序。王华鑫的模块只消费调用者交来的清单，禁止在导出前重新查询全账本或按 ID 补齐遗漏的行。筛选改变了显示序号，账本编号和账目编号仍须原样导出。
 
-现有项目使用默认包，源文件保存在 src 下。以收到的同版 Entry.java、EntryType.java 为准。测试数据可用 `new Entry(1, 3, "早餐", EntryType.EXPENSE, new BigDecimal("8.50"))` 构造。入口 `AccountBook.get_Entries()` 返回只读列表，后续可传入筛选后的列表。账本内部从 List 换成 LinkedHashMap 已完成，不依赖其存储细节。
+现有项目使用默认包，源文件保存在 src 下。以收到的同版 Entry.java、EntryType.java 为准。测试数据可用 `new Entry(1, 3, "早餐", EntryType.EXPENSE, new BigDecimal("8.50"), "")` 构造。入口 `AccountBook.get_Entries()` 返回只读列表，后续可传入筛选后的列表。账本内部从 List 换成 LinkedHashMap 已完成，不依赖其存储细节。
 
 |CSV 列名及顺序|取值|约定|
 |---|---|---|
@@ -51,7 +51,7 @@ public static void export(List<Entry> entries, Path file) throws IOException
 
 ## 验收清单
 
-以下是预期结果，不能提前填写为通过。王华鑫应提交测试输入、预期、实测结果、运行命令和失败修复记录。先做纯 Java 可运行检查，项目接入 JUnit 后可迁移，不强制新装框架。
+以下是预期结果，不能提前填写为通过。王华鑫应提交测试输入、预期、实测结果、运行命令和失败修复记录。先做纯 Java 可运行检查，再按 [答辩交接](defense.md) 交付 JUnit 测试。
 
 |编号|输入或操作|预期结果|
 |---|---|---|
@@ -76,9 +76,9 @@ public static void export(List<Entry> entries, Path file) throws IOException
 
 ## 联调和个人答辩记录
 
-联调时间由实际进度决定。导出模块可以先在本地验收。控制台接入后先测本地文件，Web 接入后再测浏览器下载，不需要一直等到 Oracle 就绪。
+联调时间由实际进度决定。导出模块可以先在本地验收。控制台接入后先测本地文件，Web 接入后再测浏览器下载，不需要一直等到 MySQL 就绪。
 
-1. 在 feature/csv-export 分支开发，按分工表约定向 develop 发起拉取请求。只提交导出实现、测试、虚构样例和双方约定的报告材料。不要把旧版参考副本、真实账目、数据库凭据或本地编译结果一起提交。
+1. 在 feature/csv-export 分支开发，按分工表约定向 develop 发起拉取请求。只提交导出实现、JUnit 核心及导出测试、虚构样例和双方约定的报告材料。不要把旧版参考副本、真实账目、数据库凭据或本地编译结果一起提交。
 2. 选用同一账本、相同筛选条件与排序，在控制台和浏览器分别导出。按 UTF-8 读回，逐行比对两份文件的五列内容与顺序，核对导出前后条数和余额。若有差异，先比较传入列表、内存文本、实际文件，判断问题发生在哪一步。
 3. 老师将按答辩表逐人提问。你需要独立解释 CSV 代码与测试，并能描述从哪里接收数据、怎样验证两端输出。查询算法、HTTP 路由、数据库事务由韦凯明负责实现和讲解。整理全项目报告时，区分撰写说明、参与验收与亲自实现。
 4. 每做完一项填一行下表。收到正式答辩表后再依据实际记录填写。Codex 练习时先让王华鑫自己回答，再结合他写的代码追问，不能提前贴标准答案。

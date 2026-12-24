@@ -1,4 +1,5 @@
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.math.BigDecimal;
 
@@ -11,6 +12,15 @@ public class AccountBookManager {
         return currentBook;
     }
 
+    public List<AccountBook> get_Books(){
+        return List.copyOf(books_map.values());
+    }
+    public AccountBook requireAccountBook(){
+        if(currentBook == null){
+            throw new IllegalStateException("当前可用账本为空，请先创建账本");
+        }
+        return currentBook;
+    }
     public AccountBook create_AccountBook(BigDecimal init_capital) {
         AccountBook i = new AccountBook(nextbookid, init_capital);
         AccountBook old = books_map.putIfAbsent(nextbookid, i);
@@ -25,7 +35,7 @@ public class AccountBookManager {
     }
 
     public void switchBook(int BookID) {
-        if (BookID < 1 || BookID > books_map.size()) {
+        if ( ! books_map.containsKey(BookID)) {
             throw new IllegalArgumentException("切换的账本编号不存在");
         }
         AccountBook i = books_map.get(BookID);
